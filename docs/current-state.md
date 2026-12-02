@@ -1,6 +1,6 @@
 # Current State
 
-Last validated: 2026-10-15
+Last validated: 2026-12-02
 
 ## Implemented repository infrastructure
 
@@ -11,7 +11,7 @@ Organization is unbound for this personal-account repository. Mind-Seed is disab
 
 The [toolkit](../.agent/README.md) provides eight shared contracts, eleven canonical
 workflows, the existing Aetheris project-workflow vocabulary, Codex/Claude discovery
-adapters and a manually invoked structural validator. These are development tools;
+adapters and a manually invoked structural validator written in Rust. These are development tools;
 they do not implement browser-extension behavior.
 
 The [Codex environment](../.codex/environments/environment.toml) supplies two manual
@@ -22,6 +22,9 @@ records how those remaining assets fit the adopted toolkit. Machine-local paths,
 connector snapshots and superseded policy copies are not portable configuration.
 
 ## Application state
+
+The [public contribution guide](../CONTRIBUTING.md), [support routes](../SUPPORT.md),
+[changelog](../CHANGELOG.md) and GitHub Issue and PR templates cover repository work.
 
 No `package.json`, package lockfile, WXT config, extension manifest, `entrypoints/`,
 `src/`, application `tests/`, CI workflow, app build output or release artifact exists.
@@ -44,5 +47,5 @@ historical reports and memory cannot override current authoritative evidence.
 
 The July 2026 documentation passes are retained as dated historical reports.
 The [October toolkit report](../reports/agent-toolkit-bootstrap-2026-10-07.md) records
-reconciliation with the pre-existing local orientation bundle and the separate open
+reconciliation with the pre-existing local orientation bundle and the then-open
 baseline PR. Neither historical reports nor this page substitute for current Git state.

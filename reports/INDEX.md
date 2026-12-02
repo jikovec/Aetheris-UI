@@ -7,6 +7,7 @@ Tags: #agent/report #repo/index #obsidian/graph
 Reports are durable evidence for validation, planning, and implementation passes. Add every meaningful report here.
 
 ## Current Reports
+- [September documentation baseline](repository-documentation-governance-baseline-2026-09-30.md) - Original contribution and work-management proposal.
 
 - [Agent toolkit bootstrap](agent-toolkit-bootstrap-2026-10-07.md) - Identity reconciliation, toolkit architecture, preservation and validation evidence.
 

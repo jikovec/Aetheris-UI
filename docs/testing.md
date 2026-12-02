@@ -1,6 +1,6 @@
 # Testing
 
-Last validated: 2026-10-15
+Last validated: 2026-12-02
 
 ## Toolkit checks
 
@@ -9,8 +9,8 @@ and JSON, checks baseline files and identity shape, matches frontmatter and cano
 adapters, resolves local Markdown links, checks index paths and rejects conflict markers
 or text hygiene errors. It is read-only and does not verify live remotes or model behavior.
 Exercise negative cases in an isolated copy: missing canonical skill, adapter drift,
-invalid metadata and a broken reference must fail. Missing PyYAML must be reported as
-unavailable, not a successful check.
+invalid metadata, duplicate YAML keys and a broken reference must fail. Report an
+unavailable Rust toolchain or dependency according to the actual build result.
 
 Review [routing cases](../.agent/evals/skill-routing.md) for neighboring workflow boundaries,
 authorization and deployment semantics. Verify native provider discovery where the actual

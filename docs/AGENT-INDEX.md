@@ -20,6 +20,7 @@ This file is the human-readable start workflow for future agents working in this
 ## What Can Be Inferred Quickly
 
 - The repo has product planning/documentation and agent tooling; the application is not implemented.
+- The [contribution guide](../CONTRIBUTING.md) covers the repository workflow and checks.
 - Aetheris UI is planned as a local-only ChatGPT UI browser extension.
 - The recommended stack is WXT, TypeScript, npm, Node 24 LTS, and MV3, but it is not implemented.
 - The privacy boundary forbids telemetry, cloud sync, remote code, automatic message sending, and account/session manipulation.

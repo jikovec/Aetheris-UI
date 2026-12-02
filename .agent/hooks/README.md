@@ -1,21 +1,22 @@
 # Deterministic hooks
 
-The shared [toolkit validator](toolkit/validate.py) checks real metadata/discovery
-invariants. It is manually invoked and is not installed as an automatic Git, provider
-or CI hook. No reasoning or task-completion decisions belong in hooks.
+The shared [toolkit validator](toolkit/Cargo.toml) checks project metadata and
+provider discovery. Run it manually after toolkit or orientation changes and
+before delivery.
 
-| Property | Contract |
-| --- | --- |
-| Trigger | Manual, after toolkit or orientation changes and before delivery |
-| Purpose | Validate identity shape, required files, skill/adaptor parity, links and index alignment |
-| Inputs | Current repository files; optional `--root` for an isolated fixture |
-| Side effects | None; reads files and prints results, no network or Git mutation |
-| Runtime | Usually under one second for this documentation repository |
-| Dependencies | Python 3.9+ and PyYAML; listed in project metadata |
-| Exit | 0 pass; 1 invalid repository; 2 unavailable dependency or bad invocation |
-| Failure | Fail closed on missing files, invalid syntax or inconsistent metadata; never repair automatically |
-| Manual use | `python3 .agent/hooks/toolkit/validate.py` from repository root |
+```sh
+cargo run --locked --quiet --manifest-path .agent/hooks/toolkit/Cargo.toml
+```
 
-Future provider hook configs may call this shared implementation after explicit adoption.
-Keep hooks deterministic, idempotent and independently testable; architecture, root cause,
-severity, review and completion judgments remain skills.
+Append `-- --root <path>` to check an isolated fixture. The validator reads
+repository files, prints the result and leaves Git and repository inputs alone.
+Cargo may fetch locked dependencies and write to the ignored build directory on
+the first run. Use Rust 1.95 or newer with Cargo.
+
+The validator returns 0 for a valid repository, 1 for an invalid repository
+and 2 for an invalid invocation. Cargo reports missing dependencies or
+toolchain failures before the validator runs.
+
+Future provider hook configs may call this implementation after explicit adoption.
+Keep hooks deterministic, idempotent and independently testable. Architecture,
+root cause, severity, review and completion judgments remain in skills.

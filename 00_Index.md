@@ -1,6 +1,6 @@
 # Aetheris UI Project Memory Index
 
-Last validated: 2026-10-07
+Last validated: 2026-12-02
 
 Tags: #repo/index #agent/orientation #obsidian/graph #aetheris/browser-extension
 
@@ -16,6 +16,9 @@ Tags: #repo/index #agent/orientation #obsidian/graph #aetheris/browser-extension
 8. [DOCUMENTATION/deep-research-report.md](DOCUMENTATION/deep-research-report.md) - Product and technical research. Treat as planning input, not proof of implementation.
 
 ## Main Hubs
+- [Contributing](CONTRIBUTING.md) - repository contribution and verification workflow.
+- [Support](SUPPORT.md) - public work and private security-reporting routes.
+- [Changelog](CHANGELOG.md) - accepted repository changes and release history.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Planned architecture and source boundaries.
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) - Future development workflow and setup expectations.

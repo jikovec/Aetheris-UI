@@ -1,6 +1,6 @@
 # Documentation Index
 
-Last reviewed: 2026-10-15
+Last reviewed: 2026-12-02
 
 Tags: #repo/index #obsidian/graph #agent/orientation #aetheris/browser-extension
 
@@ -15,6 +15,12 @@ This is the canonical documentation hub for Aetheris UI. Current repository file
 5. [Testing](testing.md)
 6. [Security model](security-model.md)
 7. [Deep research report](../DOCUMENTATION/deep-research-report.md)
+
+## Repository Contributions
+
+- [Contributing](../CONTRIBUTING.md)
+- [Support](../SUPPORT.md)
+- [Changelog](../CHANGELOG.md)
 
 ## Product And Architecture
 

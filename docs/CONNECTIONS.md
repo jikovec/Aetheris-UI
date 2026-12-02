@@ -63,7 +63,7 @@ When source exists, add concrete links like:
   [Claude adapters](../.claude/skills/) point there. `.codex/skills/` provides compatibility.
 - [Project workflow](../skills/project/aetheris-ui-workflow/SKILL.md) routes existing requests.
 - [Shared documentation procedure](../.agent/workflows/documentation.md) maintains the indexes.
-- [Validator](../.agent/hooks/toolkit/validate.py) checks toolkit structure;
+- [Validator](../.agent/hooks/toolkit/Cargo.toml) checks toolkit structure;
   [routing cases](../.agent/evals/skill-routing.md) exercise semantics.
 - [Bootstrap report](../reports/agent-toolkit-bootstrap-2026-10-07.md) records reconciliation.
 

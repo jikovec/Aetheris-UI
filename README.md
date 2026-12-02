@@ -15,6 +15,9 @@ No runnable extension is implemented in this checkout yet. The repository curren
 - Existing WXT, TypeScript, npm, Node 24 LTS, and MV3 references are planning recommendations until source files are created.
 
 ## Documentation
+- [Contributing](CONTRIBUTING.md)
+- [Support](SUPPORT.md)
+- [Changelog](CHANGELOG.md)
 
 - [Project memory index](00_Index.md)
 - [Documentation hub](docs/INDEX.md)

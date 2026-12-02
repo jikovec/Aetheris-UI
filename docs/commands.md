@@ -1,6 +1,6 @@
 # Commands
 
-Last validated: 2026-10-15
+Last validated: 2026-12-02
 
 ## Application commands
 
@@ -11,17 +11,15 @@ is requested. Do not start a dev server for documentation/toolkit work.
 
 ## Toolkit validation
 
-The toolkit uses Python 3.9+ with PyYAML. This is tooling, not an adopted application stack.
-Use an available environment that supplies both; report a missing dependency rather
-than claiming a pass or silently modifying system packages. No environment setup runs
-automatically, and the toolkit does not prescribe an installation method.
+The Rust validator requires Rust 1.95 or newer with Cargo. Cargo uses the committed
+lockfile and may fetch dependencies on the first run.
 
 ```bash
-python3 .agent/hooks/toolkit/validate.py
+cargo run --locked --quiet --manifest-path .agent/hooks/toolkit/Cargo.toml
 ```
 
 The [manual hook contract](../.agent/hooks/README.md) defines inputs, effects and exit
-codes. `--root <path>` permits validation of an isolated fixture. Use current Git metadata
+codes. `-- --root <path>` permits validation of an isolated fixture. Use current Git metadata
 to verify the configured remote/owner/default branch in addition to static validation.
 
 ```bash

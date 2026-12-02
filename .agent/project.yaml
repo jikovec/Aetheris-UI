@@ -23,10 +23,10 @@ environment:
   package_manager: null
   required_tools:
     - Git
-    - Python 3.9+ with PyYAML (toolkit validation only)
+    - Rust 1.95+ and Cargo (toolkit validation only)
   source_files:
     - docs/commands.md
-    - .agent/hooks/toolkit/validate.py
+    - .agent/hooks/toolkit/Cargo.toml
 integrations:
   directory: .agent/integrations/
 workflows:

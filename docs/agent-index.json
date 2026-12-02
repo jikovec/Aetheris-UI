@@ -2,7 +2,7 @@
   "repoName": "Aetheris UI",
   "repoPurpose": "Planning and documentation repository for a future local-only browser extension that enhances the ChatGPT web UI at https://chatgpt.com/*.",
   "status": {
-    "lastReviewed": "2026-10-15",
+    "lastReviewed": "2026-12-02",
     "implementationState": "documentation-and-planning-only",
     "hasRunnableApp": false,
     "hasPackageManifest": false,
@@ -32,6 +32,11 @@
     "rootIndex": "00_Index.md",
     "agentInstructions": "AGENTS.md",
     "readme": "README.md",
+    "contributing": "CONTRIBUTING.md",
+    "support": "SUPPORT.md",
+    "changelog": "CHANGELOG.md",
+    "issueForm": ".github/ISSUE_TEMPLATE/work-item.yml",
+    "pullRequestTemplate": ".github/pull_request_template.md",
     "docsIndex": "docs/INDEX.md",
     "researchReport": "DOCUMENTATION/deep-research-report.md",
     "reportsIndex": "reports/INDEX.md",
@@ -40,7 +45,8 @@
     "projectMetadata": ".agent/project.yaml",
     "agentWorkflow": "docs/agent-workflow.md",
     "claudeInstructions": "CLAUDE.md",
-    "toolkitValidator": ".agent/hooks/toolkit/validate.py",
+    "toolkitValidator": ".agent/hooks/toolkit/Cargo.toml",
+    "toolkitValidatorSource": ".agent/hooks/toolkit/src/main.rs",
     "toolkitRouting": ".agent/evals/skill-routing.md",
     "toolkitReport": "reports/agent-toolkit-bootstrap-2026-10-07.md",
     "toolkitHandoff": "handoffs/2026-10-07-agent-toolkit-integration.md",
@@ -77,7 +83,7 @@
   ],
   "commands": {
     "repoDeclared": [
-      "python3 .agent/hooks/toolkit/validate.py"
+      "cargo run --locked --quiet --manifest-path .agent/hooks/toolkit/Cargo.toml"
     ],
     "safeInspection": [
       "git status --short --branch",
@@ -98,7 +104,7 @@
       "npm run typecheck"
     ],
     "toolkitValidation": [
-      "python3 .agent/hooks/toolkit/validate.py"
+      "cargo run --locked --quiet --manifest-path .agent/hooks/toolkit/Cargo.toml"
     ],
     "localManualActions": [
       "git status --short --branch",
@@ -192,7 +198,7 @@
     "Browser extension policy requirements can change.",
     "Private local Obsidian state must remain untracked."
   ],
-  "lastReviewed": "2026-10-15",
+  "lastReviewed": "2026-12-02",
   "toolingAreas": [
     ".agent/",
     "skills/",
