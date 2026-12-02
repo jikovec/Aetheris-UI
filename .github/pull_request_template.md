@@ -1,6 +1,7 @@
 ## Work object
 
 Link the Issue or other persistent work object. Use closing syntax only when this PR fully satisfies it.
+Identify the author or agent and, for agent changes, the authority for the work.
 
 ## Scope
 

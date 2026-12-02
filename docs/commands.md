@@ -1,64 +1,46 @@
 # Commands
 
-Last validated: 2026-09-30
+Last validated: 2026-12-02
 
-## Repository-Declared Application Commands
+## Application commands
 
-None.
+None. No application package/extension manifest, lockfile, WXT config, test configuration
+or CI workflow exists. Do not run `npm ci`, `npm run dev`, `npm run build`, `npm test`,
+`npm run lint` or `npm run typecheck` until source declares them or product scaffolding
+is requested. Do not start a dev server for documentation/toolkit work.
 
-No package manifest, lockfile, WXT configuration, test configuration, CI workflow, build script, or release workflow exists, so the repository declares no application install, run, build, test, lint, typecheck, package, deployment, or release command.
+## Toolkit validation
 
-## Safe Git Inspection
+The Rust validator requires Rust 1.95 or newer with Cargo. Cargo uses the committed
+lockfile and may fetch dependencies on the first run.
 
-These commands are valid in any local checkout with Git installed:
+```bash
+cargo run --locked --quiet --manifest-path .agent/hooks/toolkit/Cargo.toml
+```
 
-~~~text
+The [manual hook contract](../.agent/hooks/README.md) defines inputs, effects and exit
+codes. `-- --root <path>` permits validation of an isolated fixture. Use current Git metadata
+to verify the configured remote/owner/default branch in addition to static validation.
+
+```bash
 git status --short --branch
-git ls-files
-git log --oneline --decorate -n 20
 git diff --check
-~~~
+git diff --cached --check
+git ls-files
+```
 
-Use `git status --short --branch` before editing a local checkout so unrelated dirty/untracked work is preserved.
+Diff checks cover tracked/staged changes; the toolkit validator also checks newly added
+files. Review the final explicit path list before staging or delivery.
 
-## File Inspection
+## Manual Codex actions
 
-POSIX shell examples, when those utilities are available:
+The tracked [environment configuration](../.codex/environments/environment.toml)
+provides two manual Linux actions: `git status --short --branch` and `git diff --check`.
+Setup and cleanup scripts are empty. The actions inspect Git state and tracked patch
+whitespace; they do not run the toolkit validator or an application command.
 
-~~~sh
-find . -maxdepth 2 -type f -print
-find docs reports handoffs DOCUMENTATION -type f -print
-~~~
+## Discovery checks
 
-PowerShell examples:
-
-~~~powershell
-Get-ChildItem -Force
-Get-ChildItem -Recurse -File docs, reports, handoffs, DOCUMENTATION
-~~~
-
-These are environment helpers, not application commands.
-
-## Structured Documentation Validation
-
-After editing repository metadata:
-
-- parse `docs/agent-index.json` as JSON
-- parse edited `.yml`/`.yaml` Issue forms as YAML
-- verify relative Markdown links and referenced files
-- run `git diff --check`
-
-Use a parser available in the current environment; the repository does not currently declare a language runtime solely for documentation validation.
-
-## Future Commands
-
-The research report recommends an npm/WXT project, but the following are not current repository commands and must not be treated as executable requirements until a manifest declares them:
-
-- `npm ci`
-- `npm run dev`
-- `npm run build`
-- `npm test`
-- `npm run lint`
-- `npm run typecheck`
-
-Do not start a development server unless source exists and the task requires it.
+See [provider discovery](../.agent/workflows/provider-discovery.md) for model-free native
+checks. Claude import syntax, native skill discovery and agent routing are separate from
+application tests. [Routing cases](../.agent/evals/skill-routing.md) need semantic review.

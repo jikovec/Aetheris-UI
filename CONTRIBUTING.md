@@ -28,7 +28,7 @@ For material changes:
 5. Run proportional validation.
 6. Open a pull request that links the work object and records exact verification results.
 
-Do not merge, deploy, publish, tag, or release unless separately authorized.
+Follow the [authorization contract](.agent/contracts/authorization.md) for source delivery, deployment, publication and release.
 
 ## Documentation Responsibilities
 
@@ -45,7 +45,7 @@ Historical reports should remain historically accurate. Add supersession notes i
 
 ## Validation
 
-For the current documentation-only baseline, run:
+For repository and toolkit changes, run the [declared validator](docs/commands.md#toolkit-validation) and inspect the patch:
 
 ~~~text
 git status --short --branch
@@ -53,7 +53,7 @@ git diff --check
 git ls-files
 ~~~
 
-Also validate relative Markdown links and parse any edited JSON/YAML. If a check is unavailable, report it as unavailable rather than passing.
+The validator checks local Markdown links and parses JSON and YAML in repository documentation and configuration. Report unavailable checks with the missing prerequisite.
 
 Application build/test checks are not currently applicable because no runnable application exists.
 

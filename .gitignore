@@ -7,6 +7,7 @@ node_modules/
 dist/
 build/
 coverage/
+/.agent/hooks/toolkit/target/
 .cache/
 
 # Temporary and backup artifacts

@@ -1,47 +1,58 @@
 # Deployment And Release
 
-Last reviewed: 2026-09-30
+Last reviewed: 2026-07-09
 
 Tags: #repo/deployment #aetheris/release
 
+No deployment, package, publishing, or release automation exists in this repository yet.
+
 ## Current State
 
-No deployment, package, publishing, or release automation exists.
+The checkout has no:
 
-The repository has no application manifest, build command, extension build output, CI workflow, release workflow, browser-store package, hosted service, or production environment.
+- package manifest
+- build command
+- extension build output
+- CI workflow
+- release workflow
+- browser-store assets
+- release zip artifacts
 
-## Repository Merge Boundary
+No deploy command should be invented or run.
 
-At the current baseline:
+## Planned Release Direction
 
-~~~text
-merge to main != deployment
-merge to main != publication
-merge to main != software release
-~~~
+The research report recommends local/unpacked release readiness first:
 
-A merge changes repository content only. It is not evidence that an extension was built, installed, uploaded, published, or deployed.
-
-Release, publication, or future store submission requires separate implementation, verification, and explicit authorization.
-
-## Planned Local Release Direction
-
-The research report recommends local/unpacked release readiness before browser-store publication:
-
-- Chrome/Chromium unpacked local-install instructions
-- Firefox temporary/local add-on instructions
+- Chrome/Chromium unpacked local install instructions
+- Firefox temporary add-on instructions
 - source/rebuild package guidance
 - smoke-test checklist
 - privacy and permission rationale
 - future store-readiness notes
 
-Proposed asset names in research remain planning inputs until build/package scripts exist:
+The proposed asset names from research are planning inputs only until build scripts exist:
 
 - `aetheris-ui v0.0.1.zip`
 - `aetheris-ui v0.0.1 delta.zip`
 
-## Future Documentation Requirements
+## Future Release Documentation
 
-When a release pipeline exists, this file must record exact build/package commands, artifact paths, required checks, secrets/environment handling, manual versus automatic triggers, rollback/recovery procedure, release-versus-deployment distinction, and live/readback verification where applicable.
+After source and scripts exist, update this file with:
 
-Do not infer release or deployment success from a merge or CI result.
+- exact build commands from `package.json`
+- artifact output paths
+- checksum process if used
+- release checklist
+- CI workflow references
+- manual smoke checklist links
+- browser-store readiness notes
+
+
+## Agent release and deployment routing
+
+The [deployment contract](../.agent/contracts/deployment.md) distinguishes release,
+normal deploy and explicitly requested force publication. These workflows discover real
+mechanics; their presence does not create artifacts or a runnable deployment path.
+Externally enforced protections cannot be bypassed. Ordinary source delivery follows
+[authorization](../.agent/contracts/authorization.md) and is not live acceptance.

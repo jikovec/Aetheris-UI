@@ -1,6 +1,6 @@
 # Security And Privacy
 
-Last reviewed: 2026-09-30
+Last reviewed: 2026-12-02
 
 Tags: #repo/security #aetheris/privacy #aetheris/local-only
 
@@ -47,13 +47,19 @@ Aetheris UI must remain:
 - free of telemetry, analytics, hidden export, cloud sync, and remote code
 - limited to `https://chatgpt.com/*` unless a future explicit product decision changes the scope
 
-Forbidden behavior includes automatic ChatGPT message sending, account/session/authentication/cookie manipulation, hidden conversation collection, broad host permissions without a documented need, runtime-fetched executable code, obfuscation, and committed private workflow material/secrets.
+Forbidden behavior includes automatic ChatGPT message sending, account/session/authentication/cookie manipulation, hidden conversation collection, broad host permissions without a documented need, remote scripts, CDNs, runtime-fetched code, eval, obfuscation, and committed private workflow material/secrets.
 
 ## Credential And Secret Handling
 
 Do not commit or paste keys, tokens, cookies, credentials, private URLs, browser-profile data, or other secrets into Issues, Discussions, pull requests, reports, examples, fixtures, or documentation.
 
 If a secret is exposed, remove it from active use and rotate/revoke it at the owning service; repository cleanup alone is not sufficient.
+
+## Documentation Duties
+
+When application source is added, document the permissions and rationale, local
+processing boundary, storage schema, import/export behavior, privacy statement
+and release package review checklist.
 
 ## Security Updates
 

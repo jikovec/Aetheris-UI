@@ -1,7 +1,5 @@
 name: Work item
-description: Propose an actionable repository change without creating a competing priority/type system.
-title: ""
-labels: []
+description: Propose an actionable repository change.
 body:
   - type: markdown
     attributes:

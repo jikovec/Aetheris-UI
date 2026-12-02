@@ -1,14 +1,14 @@
 # Development
 
-Last reviewed: 2026-09-30
+Last reviewed: 2026-12-02
 
 Tags: #repo/development #aetheris/wxt #aetheris/local-only
 
 ## Current Development Mode
 
-The repository currently supports documentation, research, governance, and work-management changes only. No runnable application scaffold exists.
+The repository currently contains documentation, research, contributor tooling and work-management configuration. No runnable application scaffold exists.
 
-No package/runtime prerequisite is declared for application development because there is no application manifest yet. Git is sufficient for repository inspection; use the editor/tooling of your choice for Markdown/JSON/YAML changes.
+Git is sufficient for repository inspection. Use Rust and Cargo for the [toolkit checks](commands.md#toolkit-validation).
 
 ## Orientation
 
@@ -31,11 +31,11 @@ Issue / work object
 → pull request
 ~~~
 
-Do not merge, deploy, publish, tag, or release without explicit authorization.
+Follow the [authorization contract](../.agent/contracts/authorization.md) for source delivery, deployment, publication and release.
 
 ## Current Commands
 
-There are no application install/build/test commands. See `commands.md` for safe inspection and documentation-validation commands.
+There are no application install/build/test commands. See [commands](commands.md) for safe inspection and documentation-validation commands.
 
 ## Future Scaffold Requirements
 

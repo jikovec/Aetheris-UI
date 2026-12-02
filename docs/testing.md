@@ -1,43 +1,36 @@
 # Testing
 
-Last validated: 2026-09-30
+Last validated: 2026-12-02
 
-Tags: #repo/testing
+## Toolkit checks
 
-## Current Test Status
+Run the [declared validator](commands.md) after toolkit/orientation edits. It parses YAML
+and JSON, checks baseline files and identity shape, matches frontmatter and canonical
+adapters, resolves local Markdown links, checks index paths and rejects conflict markers
+or text hygiene errors. It is read-only and does not verify live remotes or model behavior.
+Exercise negative cases in an isolated copy: missing canonical skill, adapter drift,
+invalid metadata, duplicate YAML keys and a broken reference must fail. Report an
+unavailable Rust toolchain or dependency according to the actual build result.
 
-No automated application tests are present. There is no package manifest, test runner, source tree, fixture tree, browser automation configuration, or CI workflow.
+Review [routing cases](../.agent/evals/skill-routing.md) for neighboring workflow boundaries,
+authorization and deployment semantics. Verify native provider discovery where the actual
+CLI environment permits. Report static validation, semantic routing and native discovery
+independently. Do not claim a model inference test when only discovery was inspected.
 
-Application unit/integration/e2e/build checks are therefore not applicable to the current baseline.
+## Orientation configuration checks
 
-## Documentation And Governance Validation
+When changing the [Codex environment](../.codex/environments/environment.toml), parse
+its TOML and review the action commands and platform fields. Check that setup and
+cleanup remain empty unless their effects are explicitly part of the task.
+Parse [project skill metadata](../.agents/skills/aetheris-ui-workflow/agents/openai.yaml)
+as YAML and compare its invocation name with the existing skill adapter. These static
+checks do not prove native UI action execution or provider discovery.
 
-For repository documentation/metadata changes, verify:
+## Application checks
 
-1. local Git state with `git status --short --branch` when a local checkout is available;
-2. whitespace/patch correctness with `git diff --check` when Git diff state is available;
-3. relative Markdown links and referenced files;
-4. JSON syntax for `docs/agent-index.json`;
-5. YAML syntax/schema shape for Issue forms and other edited YAML;
-6. that current-state, command, security, deployment, and navigation claims agree with the actual tree.
-
-Never treat an unavailable local check as passing.
-
-## Evidence States
-
-Use explicit result language:
-
-- `passed` - the check ran and succeeded
-- `failed` - the check ran and failed
-- `blocked` - a prerequisite prevented execution
-- `unavailable` - the required tool/environment was not accessible
-- `not applicable` - the check does not apply to the current repository state
-- `not run` - applicable but intentionally not executed
-
-## Future Testing Direction
-
-The research report recommends future linting, typechecking, unit tests, DOM fixture/contract tests, build checks, and manual smoke checks on `chatgpt.com`.
-
-Authenticated live ChatGPT automation should not become a required CI gate merely because manual smoke testing is useful.
-
-When the source scaffold is added, replace planning language here with exact scripts/configuration from the repository and document how to add tests, required fixtures/services, browser targets, and CI relationships.
+No application tests, runner, browser fixtures, package manifest or CI workflow exists.
+The toolkit validator does not prove extension privacy behavior or browser functionality.
+Future product testing should cover lint/typecheck, pure logic, DOM contract fixtures,
+builds and manual cross-browser smoke checks. Authenticated live ChatGPT automation is
+not a required CI gate in the planning direction. Adopt exact commands from manifests
+when implementation exists and update this document with them.

@@ -12,7 +12,8 @@ This file tracks notable accepted repository and software changes. Aetheris UI h
 
 ### Changed
 
-- Repository orientation, current-state, security, development, testing, deployment, and indexing documentation refreshed against the 2026-09-30 baseline.
+- Reconcile the contribution baseline with the adopted agent toolkit and document the active checks.
+- Replace Python and PyYAML with a locked Rust validator for the agent toolkit.
 
 ## Pre-version History
 
